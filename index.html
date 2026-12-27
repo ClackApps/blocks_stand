@@ -78,7 +78,7 @@
 
 <script src="index.js"></script>
 <script>
-    const MIN_ASPECT = 4 / 3;
+    const MIN_ASPECT = 9 / 21;
     const MAX_ASPECT = 21 / 9;
     const MAX_PIXEL_RATIO = 2;
 
@@ -90,7 +90,7 @@
         const screenHeight = window.innerHeight;
         const aspect = Math.min(MAX_ASPECT, Math.max(MIN_ASPECT, screenWidth / screenHeight));
         const width = Math.min(screenWidth, screenHeight * aspect);
-        const height = width / aspect;
+        const height = Math.min(screenHeight, width / aspect);
         const ratio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
 
         container.style.width = width + 'px';
